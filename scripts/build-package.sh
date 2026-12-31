@@ -106,23 +106,16 @@ install_avisynth_headers() {
 }
 
 install_gcc() {
-  [[ "$KIND" != script ]] || return 0
+  # Arch keeps base-devel's gcc: versioned gccNN packages get dropped to the AUR,
+  # and makepkg users compile with the current gcc anyway.
+  [[ "$DISTRO" == ubuntu22.04 ]] || return 0
   local ver=${GCC_VER:-}
   [[ -n "$ver" ]] || return 0
   if ! command -v "g++-$ver" >/dev/null; then
-    case "$DISTRO" in
-      arch)
-        # extra/gcc15; gcc13/14 are AUR and would compile the compiler.
-        pacman -S --noconfirm --needed "gcc${ver}"
-        ;;
-      ubuntu22.04)
-        sudo apt-get install -y --no-install-recommends software-properties-common
-        sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends "gcc-$ver" "g++-$ver"
-        ;;
-      *) return 0 ;;
-    esac
+    sudo apt-get install -y --no-install-recommends software-properties-common
+    sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+    sudo apt-get update
+    sudo apt-get install -y --no-install-recommends "gcc-$ver" "g++-$ver"
   fi
   command -v "g++-$ver" >/dev/null || {
     echo "g++-$ver not installed (catalog defaults.gcc=$ver)" >&2

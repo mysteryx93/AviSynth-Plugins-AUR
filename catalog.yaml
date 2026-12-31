@@ -4,7 +4,7 @@ defaults:
   arch: x86_64
   distros: [arch, ubuntu22.04]
   github_repo: mysteryx93/AviSynth-Plugins-AUR
-  # Same major on both: Arch extra gcc15 (core gcc is 16); jammy via toolchain PPA.
+  # Ubuntu only (jammy toolchain PPA). Arch builds with its current core gcc.
   gcc: "15"
 
 # kind: source is required for compiled plugins. kind: bin is optional Arch convenience.

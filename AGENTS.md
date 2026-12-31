@@ -41,7 +41,7 @@ Do not vendor upstream. `version_from: manual` still needs `_commit`, catalog `v
 - `submodules: true`
 - `needs_avisynth_headers: true`
 - `cmake_min` (Ubuntu 22.04; RIFE needs 3.28)
-- `defaults.gcc` (CI compiler on Arch and Ubuntu; 15 = extra/gcc15 + jammy toolchain PPA)
+- `defaults.gcc` (CI compiler on Ubuntu, from the jammy toolchain PPA; Arch uses its current `gcc`)
 - `git_branch` — clone this branch, then pin `$VERSION`. Required when GitHub’s default is not the Linux tree (`mvtools-pfmod`, not `master`).
 - `collect[].glob` (into `bin/` unless `dest_dir` is set)
 - `files[]` — `src` in the clone, optional `dest` (default: archive root)
